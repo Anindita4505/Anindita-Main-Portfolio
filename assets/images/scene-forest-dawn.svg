@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F2022"/>
+      <stop offset="48%" stop-color="#1C3A36"/>
+      <stop offset="82%" stop-color="#355849"/>
+      <stop offset="100%" stop-color="#6B7E52"/>
+    </linearGradient>
+    <linearGradient id="dawnRay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6CF88" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F6CF88" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#forestSky)"/>
+
+  <!-- Warm Morning Sunbeams Through the Canopy -->
+  <polygon points="920,0 1160,0 1480,900 1050,900" fill="url(#dawnRay)"/>
+  <polygon points="520,0 690,0 980,900 620,900" fill="url(#dawnRay)" opacity="0.55"/>
+
+  <!-- Soft Layered Hills -->
+  <path d="M0 620 Q340 530 680 610 T1600 560 L1600 900 L0 900 Z" fill="#132925" opacity="0.72"/>
+  <path d="M0 710 Q420 650 860 725 T1600 675 L1600 900 L0 900 Z" fill="#0B1917" opacity="0.9"/>
+
+  <!-- Tall Stylized Cedar & Bamboo Trunks (Framing Edges Only) -->
+  <g stroke="#0F221F" stroke-linecap="round" opacity="0.65">
+    <path d="M72 0 L84 900" stroke-width="26"/>
+    <path d="M138 0 L124 900" stroke-width="14"/>
+    <path d="M196 0 L212 900" stroke-width="18"/>
+    <path d="M1420 0 L1404 900" stroke-width="22"/>
+    <path d="M1486 0 L1502 900" stroke-width="16"/>
+    <path d="M1548 0 L1530 900" stroke-width="28"/>
+  </g>
+  <g stroke="#6FA88A" stroke-width="2" opacity="0.24">
+    <path d="M84 0 L96 900"/>
+    <path d="M1408 0 L1392 900"/>
+    <path d="M1534 0 L1516 900"/>
+  </g>
+
+  <!-- Subtle Bamboo Leaf Clusters -->
+  <g fill="#1F4038" opacity="0.7">
+    <path d="M86 150 Q170 112 246 158 Q168 172 86 150 Z"/>
+    <path d="M142 260 Q220 228 292 268 Q214 282 142 260 Z"/>
+    <path d="M1412 185 Q1322 148 1244 196 Q1328 208 1412 185 Z"/>
+    <path d="M1488 308 Q1398 274 1326 318 Q1404 330 1488 308 Z"/>
+  </g>
+</svg>

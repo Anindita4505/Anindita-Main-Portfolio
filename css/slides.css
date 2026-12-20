@@ -1,0 +1,706 @@
+/* =========================================================================
+   CINEMATIC SLIDE DECK ENGINE & SCENE IDENTITY (css/slides.css)
+   Mood: Naruto-inspired warm orange/amber sunset, cedar pine green,
+   traditional wooden village silhouettes, scroll-parchment archive.
+   100% original artwork — zero copyrighted characters or logos.
+   ========================================================================= */
+
+/* Warmer Sunset + Forest Shonen Anime Accent Overrides */
+:root {
+  --bg-deep: #131117;
+  --bg-base: #19161E;
+  --bg-card: rgba(24, 21, 29, 0.76);
+  --bg-card-strong: rgba(20, 17, 25, 0.94);
+  --bg-header: rgba(18, 15, 22, 0.72);
+  --bg-header-scrolled: rgba(18, 15, 22, 0.92);
+
+  --accent-coral: #F07A3B;      /* Warm sunset orange */
+  --accent-coral-soft: rgba(240, 122, 59, 0.18);
+  --accent-gold: #F5C16C;       /* Golden horizon amber */
+  --accent-gold-soft: rgba(245, 193, 108, 0.16);
+  --accent-teal: #62B588;       /* Rich mountain cedar green */
+  --accent-teal-soft: rgba(98, 181, 136, 0.16);
+
+  --dock-height: 70px;
+}
+
+html[data-theme="light"] {
+  --bg-deep: #F6EFE2;
+  --bg-base: #EDE2CF;
+  --bg-card: rgba(255, 251, 243, 0.88);
+  --bg-card-strong: rgba(255, 251, 243, 0.97);
+  --bg-header: rgba(246, 239, 226, 0.84);
+  --bg-header-scrolled: rgba(246, 239, 226, 0.95);
+  --accent-coral: #D45D24;
+  --accent-coral-soft: rgba(212, 93, 36, 0.13);
+  --accent-gold: #B0791D;
+  --accent-teal: #2F7D56;
+  --accent-teal-soft: rgba(47, 125, 86, 0.12);
+}
+
+/* Lock outer viewport in deck mode so only the active slide scrolls internally */
+html,
+body.deck-mode {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── 1. FULL-SCREEN SLIDE STAGE ─────────────────────────────────────────── */
+.slide-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(5%, 0, 0) scale(1.03);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.72s;
+  will-change: opacity, transform;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+  z-index: 2;
+}
+
+.slide.exit-left {
+  opacity: 0;
+  visibility: visible;
+  transform: translate3d(-6%, 0, 0) scale(0.97);
+  z-index: 1;
+}
+
+.slide.exit-right {
+  opacity: 0;
+  visibility: visible;
+  transform: translate3d(6%, 0, 0) scale(0.97);
+  z-index: 1;
+}
+
+.slide.prepare-left {
+  transform: translate3d(-5%, 0, 0) scale(1.03);
+  transition: none;
+}
+
+.slide.prepare-right {
+  transform: translate3d(5%, 0, 0) scale(1.03);
+  transition: none;
+}
+
+/* Inner scrollable container for each scene (fits seamlessly between header & dock) */
+.slide-scroll {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: calc(var(--header-height) + 22px) 0 calc(var(--dock-height) + 34px);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 193, 108, 0.35) transparent;
+}
+
+.slide-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.slide-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 193, 108, 0.32);
+  border-radius: 99px;
+}
+
+.slide-container {
+  min-height: calc(100vh - var(--header-height) - var(--dock-height) - 62px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Disable continuous-scroll opacity hiding inside slides; use slide-entrance animation instead */
+.slide .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Staggered anime entrance per scene activation */
+.slide .anim-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active .anim-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide.active .anim-item:nth-child(1) { transition-delay: 0.14s; }
+.slide.active .anim-item:nth-child(2) { transition-delay: 0.24s; }
+.slide.active .anim-item:nth-child(3) { transition-delay: 0.34s; }
+.slide.active .anim-item:nth-child(4) { transition-delay: 0.42s; }
+.slide.active .anim-item:nth-child(5) { transition-delay: 0.50s; }
+.slide.active .anim-item:nth-child(6) { transition-delay: 0.58s; }
+.slide.active .anim-item:nth-child(7) { transition-delay: 0.66s; }
+
+/* ── 2. DISTINCT SCENE BACKGROUNDS & PARALLAX ───────────────────────────── */
+.slide-bg {
+  position: absolute;
+  inset: -3%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active .slide-bg {
+  transform: scale(1.0);
+}
+
+.slide-bg-photo,
+.slide-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Scene 01 — Warm Sunset Mountain Village */
+.sunset-grade {
+  filter: saturate(1.18) sepia(0.22) contrast(1.06) brightness(0.76);
+  object-position: center 44%;
+}
+
+.village-layer {
+  opacity: 0.82;
+  mix-blend-mode: normal;
+}
+
+.scrim-hero {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(16, 12, 18, 0.86) 0%,
+      rgba(18, 14, 20, 0.66) 44%,
+      rgba(18, 14, 20, 0.22) 82%
+    ),
+    linear-gradient(180deg, rgba(16, 12, 18, 0.5) 0%, rgba(16, 12, 18, 0.08) 45%, rgba(14, 12, 16, 0.82) 100%);
+}
+
+/* Scene 02 — Peaceful Emerald Valley (About) */
+.about-blend {
+  opacity: 0.22;
+  filter: blur(4px) saturate(1.1);
+  mix-blend-mode: screen;
+}
+
+.scrim-forest {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 26, 23, 0.72) 0%, rgba(14, 28, 25, 0.42) 50%, rgba(11, 19, 18, 0.88) 100%);
+}
+
+/* Scene 03 — Ninja-Style Mission Archive Board (Projects) */
+.archive-board-pattern {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(240, 122, 59, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(98, 181, 136, 0.14), transparent 44%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(245, 193, 108, 0.04) 0px,
+      rgba(245, 193, 108, 0.04) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(245, 193, 108, 0.03) 0px,
+      rgba(245, 193, 108, 0.03) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    linear-gradient(145deg, #1B1514 0%, #171B19 52%, #141219 100%);
+}
+
+.scrim-archive {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, rgba(10, 8, 12, 0.6) 100%);
+}
+
+/* Scene 04 — Dawn Training Grounds (Skills) */
+.training-tint {
+  filter: hue-rotate(8deg) saturate(1.1) brightness(0.92);
+}
+
+.scrim-training {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 22%, rgba(245, 193, 108, 0.18), transparent 42%),
+    linear-gradient(180deg, rgba(14, 24, 21, 0.72) 0%, rgba(14, 25, 22, 0.56) 55%, rgba(12, 18, 16, 0.9) 100%);
+}
+
+/* Scene 05 — Lantern-Lit Academy Chronicles (Education) */
+.scrim-academy {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 14, 22, 0.62) 0%, rgba(20, 15, 24, 0.42) 50%, rgba(14, 12, 18, 0.88) 100%);
+}
+
+/* Scene 06 — Hall of Honours Gallery (Certificates) */
+.gallery-lantern-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(245, 193, 108, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 18% 80%, rgba(240, 122, 59, 0.14), transparent 42%),
+    radial-gradient(circle at 84% 75%, rgba(98, 181, 136, 0.12), transparent 40%),
+    linear-gradient(180deg, #18141A 0%, #131117 55%, #171315 100%);
+}
+
+.scrim-gallery {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(8, 6, 10, 0.52) 100%);
+}
+
+/* Scene 07 — Rest Between Journeys (Hobbies) */
+.hobbies-blend {
+  filter: blur(5px) saturate(1.22) sepia(0.18) brightness(0.65);
+  object-position: 65% 48%;
+}
+
+.scrim-hobbies {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 15, 20, 0.72) 0%, rgba(20, 16, 22, 0.54) 50%, rgba(15, 12, 18, 0.88) 100%);
+}
+
+/* Scene 08 — Twilight Summit Finale (Contact) */
+.finale-village {
+  filter: hue-rotate(-6deg) saturate(1.15);
+  opacity: 0.92;
+}
+
+.scrim-contact {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 13, 21, 0.74) 0%, rgba(18, 14, 22, 0.54) 52%, rgba(14, 11, 18, 0.88) 100%);
+}
+
+/* Morning Washi light theme readability wash over darker scenic layers */
+html[data-theme="light"] .slide:not(.slide-scene-01) .slide-scrim {
+  background: linear-gradient(180deg, rgba(246, 239, 226, 0.84) 0%, rgba(246, 239, 226, 0.74) 50%, rgba(237, 226, 207, 0.9) 100%);
+}
+
+html[data-theme="light"] .slide-scene-01 .scrim-hero {
+  background:
+    linear-gradient(95deg, rgba(18, 14, 20, 0.84) 0%, rgba(18, 14, 20, 0.6) 46%, rgba(18, 14, 20, 0.2) 82%),
+    linear-gradient(180deg, rgba(18, 14, 20, 0.45) 0%, rgba(18, 14, 20, 0.1) 50%, rgba(18, 14, 20, 0.78) 100%);
+}
+
+/* Hero tweaks inside Slide 01 */
+.hero-stage-content {
+  justify-content: center;
+}
+
+.btn-enter {
+  padding: 14px 28px;
+  font-size: 0.98rem;
+  box-shadow: 0 12px 34px rgba(240, 122, 59, 0.38);
+}
+
+.hero-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(247, 241, 229, 0.68);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed rgba(247, 241, 229, 0.22);
+}
+
+.section-header {
+  margin-bottom: 30px;
+}
+
+.slide-scene-03 .project-body {
+  padding: 22px 24px;
+}
+
+.slide-scene-06 .cert-featured-card {
+  padding: 22px 26px;
+  gap: 24px;
+}
+
+.slide-scene-06 .cert-frame-btn img {
+  max-height: 310px;
+}
+
+.slide-scene-06 .cert-card .cert-frame-btn img {
+  max-height: 200px;
+}
+
+.slide-scene-06 .cert-showcase {
+  gap: 22px;
+}
+
+/* ── 3. PERSISTENT AMBIENT AUDIO CONTROLS (HEADER) ──────────────────────── */
+.audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(247, 241, 229, 0.06);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+html[data-theme="light"] .audio-pill {
+  background: rgba(27, 36, 51, 0.06);
+}
+
+.audio-pill.playing {
+  border-color: rgba(245, 193, 108, 0.48);
+  background: var(--accent-coral-soft);
+}
+
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.audio-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  width: 12px;
+}
+
+.audio-eq span {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent-gold);
+  transition: height 0.2s ease;
+}
+
+.audio-pill.playing:not(.muted) .audio-eq span:nth-child(1) {
+  animation: eqBar 0.9s ease-in-out infinite alternate;
+}
+
+.audio-pill.playing:not(.muted) .audio-eq span:nth-child(2) {
+  animation: eqBar 0.65s ease-in-out 0.2s infinite alternate;
+}
+
+.audio-pill.playing:not(.muted) .audio-eq span:nth-child(3) {
+  animation: eqBar 0.8s ease-in-out 0.4s infinite alternate;
+}
+
+@keyframes eqBar {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+
+.audio-mute-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.audio-mute-btn:hover {
+  color: var(--accent-gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-vol-off {
+  display: none;
+}
+
+.audio-pill.muted .icon-vol-on {
+  display: none;
+}
+
+.audio-pill.muted .icon-vol-off {
+  display: block;
+  color: var(--accent-coral);
+}
+
+.audio-slider {
+  display: none;
+  width: 62px;
+  height: 4px;
+  accent-color: var(--accent-coral);
+  cursor: pointer;
+}
+
+/* ── 4. BOTTOM CINEMATIC SLIDE NAVIGATION DOCK ──────────────────────────── */
+.slide-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--dock-height);
+  z-index: 950;
+  background: var(--bg-header-scrolled);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dock-inner {
+  width: min(100% - 28px, var(--container-max));
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(247, 241, 229, 0.06);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .dock-btn {
+  background: rgba(27, 36, 51, 0.05);
+}
+
+.dock-btn:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  background: var(--accent-coral-soft);
+  transform: translateY(-1px);
+}
+
+.dock-btn-next:not(:disabled) {
+  background: linear-gradient(135deg, var(--accent-coral), #C95224);
+  border-color: transparent;
+  color: #FFF9F2;
+  box-shadow: 0 6px 18px rgba(240, 122, 59, 0.3);
+}
+
+.dock-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.dock-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dock-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.counter-current {
+  color: var(--accent-gold);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.counter-title {
+  display: none;
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-subtle);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.dock-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 99px;
+  border: 1px solid rgba(247, 241, 229, 0.32);
+  background: rgba(247, 241, 229, 0.22);
+  cursor: pointer;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-theme="light"] .dock-dot {
+  background: rgba(27, 36, 51, 0.18);
+  border-color: rgba(27, 36, 51, 0.25);
+}
+
+.dock-dot:hover {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold);
+}
+
+.dock-dot.active {
+  width: 26px;
+  background: linear-gradient(90deg, var(--accent-coral), var(--accent-gold));
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(240, 122, 59, 0.5);
+}
+
+/* Override mobile header spacing cleanly so audio pill + icons fit effortlessly */
+.site-header .nav-link {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+/* ── 5. RESPONSIVE POLISH ───────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .counter-title {
+    display: inline;
+  }
+
+  .audio-slider {
+    display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --dock-height: 64px;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .audio-state-label {
+    display: none;
+  }
+
+  .dock-btn-label {
+    display: none;
+  }
+
+  .dock-btn {
+    padding: 9px 11px;
+  }
+
+  .dock-dots {
+    gap: 6px;
+  }
+
+  .dock-dot.active {
+    width: 20px;
+  }
+
+  .slide-scroll {
+    padding: calc(var(--header-height) + 14px) 0 calc(var(--dock-height) + 26px);
+  }
+
+  .hero-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .slide-scene-06 .cert-frame-btn img {
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 400px) {
+  .audio-mute-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide-bg,
+  .slide .anim-item,
+  .audio-eq span {
+    transition: opacity 0.15s ease !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

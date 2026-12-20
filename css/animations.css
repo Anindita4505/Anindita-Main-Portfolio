@@ -1,0 +1,139 @@
+/* =========================================================================
+   ANIMATIONS & MOTION SYSTEM (css/animations.css)
+   Respects prefers-reduced-motion for accessibility.
+   ========================================================================= */
+
+/* Scroll-triggered reveal transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero staggered arrival */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-stagger > *:nth-child(1) { animation-delay: 0.08s; }
+.reveal-stagger > *:nth-child(2) { animation-delay: 0.18s; }
+.reveal-stagger > *:nth-child(3) { animation-delay: 0.30s; }
+.reveal-stagger > *:nth-child(4) { animation-delay: 0.40s; }
+.reveal-stagger > *:nth-child(5) { animation-delay: 0.50s; }
+.reveal-stagger > *:nth-child(6) { animation-delay: 0.58s; }
+.reveal-stagger > *:nth-child(7) { animation-delay: 0.66s; }
+.reveal-stagger > *:nth-child(8) { animation-delay: 0.74s; }
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle breathing glow on hero eyebrow dot & current education beacon */
+@keyframes softPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(224, 108, 90, 0.55);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(224, 108, 90, 0);
+    opacity: 0.85;
+  }
+}
+
+.eyebrow-dot,
+.timeline-node.current::after {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+/* Scroll indicator bead animation */
+@keyframes scrollBead {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+
+.scroll-bead {
+  animation: scrollBead 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+/* Gentle hero background ken-burns settle */
+@keyframes sceneSettle {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+.hero-bg-image {
+  animation: sceneSettle 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Modal opening animation */
+.modal-backdrop[data-open="true"] .modal-dialog {
+  animation: modalIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-stagger > *,
+  .hero-bg-image,
+  .eyebrow-dot,
+  .timeline-node.current::after,
+  .scroll-bead,
+  .modal-backdrop[data-open="true"] .modal-dialog {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .atmosphere-canvas {
+    display: none !important;
+  }
+}

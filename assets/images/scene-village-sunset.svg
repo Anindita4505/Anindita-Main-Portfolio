@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="sunsetSun" cx="68%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.88"/>
+      <stop offset="28%" stop-color="#F59B42" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="#C85332" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1E1418" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B3C36" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#221922" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="midRidge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A4035" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#111C1B" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7B368" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F5B472" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#192322" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Glowing Horizon Sun Aura -->
+  <rect width="1600" height="900" fill="url(#sunsetSun)"/>
+  <circle cx="1090" cy="485" r="92" fill="#FFF0BF" opacity="0.72"/>
+  <circle cx="1090" cy="485" r="130" fill="#F5A14B" opacity="0.22"/>
+
+  <!-- Sweeping Anime Sunset Cloud Ribbons -->
+  <g fill="#F8C184" opacity="0.28">
+    <path d="M120 265 Q360 240 620 270 Q420 282 120 265 Z"/>
+    <path d="M760 220 Q1060 185 1380 228 Q1090 245 760 220 Z"/>
+    <path d="M980 330 Q1240 302 1520 335 Q1280 350 980 330 Z"/>
+  </g>
+
+  <!-- Distant Steep Mountain Ranges -->
+  <path d="M0 570 Q170 430 340 505 T720 455 Q910 520 1120 420 Q1350 380 1600 505 L1600 900 L0 900 Z" fill="url(#farMtn)"/>
+
+  <!-- Warm Mist Layer Between Peaks -->
+  <rect x="0" y="500" width="1600" height="190" fill="url(#mistBand)"/>
+
+  <!-- Midground Forest Valley Ridge -->
+  <path d="M0 645 Q220 555 460 615 Q690 660 950 580 Q1210 520 1440 600 L1600 630 L1600 900 L0 900 Z" fill="url(#midRidge)"/>
+
+  <!-- Traditional Tiered Village Rooftops Silhouette (Right-Mid Overlook) -->
+  <g fill="#161D1C">
+    <!-- Central Tall Pagoda / Watchtower -->
+    <rect x="1196" y="528" width="44" height="125"/>
+    <path d="M1170 532 Q1218 524 1266 532 L1278 520 Q1218 510 1158 520 Z"/>
+    <path d="M1176 500 Q1218 492 1260 500 L1270 488 Q1218 478 1166 488 Z"/>
+    <path d="M1185 470 Q1218 463 1251 470 L1259 459 Q1218 450 1177 459 Z"/>
+    <rect x="1216" y="424" width="4" height="32"/>
+    <!-- Warm Glowing Pagoda Windows -->
+    <g fill="#FFB85C" opacity="0.88">
+      <rect x="1211" y="544" width="14" height="10" rx="1"/>
+      <rect x="1212" y="508" width="12" height="9" rx="1"/>
+      <rect x="1213" y="478" width="10" height="8" rx="1"/>
+    </g>
+
+    <!-- Surrounding Traditional Village Houses -->
+    <rect x="1040" y="612" width="66" height="58"/>
+    <path d="M1022 614 Q1073 604 1124 614 L1110 594 Q1073 586 1036 594 Z"/>
+    <rect x="1058" y="628" width="12" height="11" fill="#F5A64A" opacity="0.82"/>
+    <rect x="1080" y="628" width="12" height="11" fill="#F5A64A" opacity="0.72"/>
+
+    <rect x="1272" y="608" width="76" height="68"/>
+    <path d="M1254 610 Q1310 598 1366 610 L1350 588 Q1310 578 1270 588 Z"/>
+    <rect x="1290" y="624" width="14" height="12" fill="#FFB85C" opacity="0.86"/>
+    <rect x="1316" y="624" width="14" height="12" fill="#FFB85C" opacity="0.7"/>
+
+    <rect x="945" y="635" width="54" height="45"/>
+    <path d="M930 636 Q972 628 1014 636 L1002 620 Q972 613 942 620 Z"/>
+    <rect x="964" y="646" width="10" height="9" fill="#F29E44" opacity="0.78"/>
+
+    <!-- Minimalist Vermilion Torii-Inspired Gate Silhouette on Ridge -->
+    <g fill="#6E2822">
+      <rect x="850" y="615" width="8" height="60"/>
+      <rect x="896" y="615" width="8" height="60"/>
+      <rect x="838" y="626" width="78" height="6"/>
+      <path d="M830 612 Q877 620 924 612 L928 604 Q877 611 826 604 Z"/>
+    </g>
+  </g>
+
+  <!-- Rich Foreground Cedar Pine Silhouette Slope -->
+  <path d="M0 740 Q280 685 590 735 Q980 795 1330 705 L1600 680 L1600 900 L0 900 Z" fill="#0E1716"/>
+  <g fill="#0E1716">
+    <path d="M1380 700 L1398 632 L1416 700 Z"/>
+    <path d="M1426 692 L1448 606 L1470 692 Z"/>
+    <path d="M1486 688 L1510 612 L1534 688 Z"/>
+    <path d="M1536 690 L1564 590 L1592 690 Z"/>
+    <path d="M35 735 L58 638 L82 735 Z"/>
+    <path d="M84 732 L104 662 L124 732 Z"/>
+  </g>
+
+  <!-- Scattered Warm Lantern Glows Across the Village -->
+  <g fill="#FFC977" opacity="0.55">
+    <circle cx="1064" cy="633" r="14" opacity="0.22"/>
+    <circle cx="1218" cy="549" r="18" opacity="0.26"/>
+    <circle cx="1308" cy="630" r="16" opacity="0.24"/>
+    <circle cx="969" cy="650" r="12" opacity="0.2"/>
+  </g>
+</svg>
