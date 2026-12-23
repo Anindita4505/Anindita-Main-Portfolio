@@ -348,13 +348,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
 
     siteHeader.classList.toggle("scrolled", scrollTop > 40);
-    scrollProgress.style.width = `${pct}%`;
+        if (scrollProgress) scrollProgress.style.width = `${pct}%`;
 
     // Hide floating radial button once the footer (which has its own Top link) is visible
-    radialBtn.classList.toggle("visible", scrollTop > 320 && !footerVisible);
-    const dashOffset = ringCircumference - (pct / 100) * ringCircumference;
-    radialProgress.style.strokeDashoffset = String(dashOffset);
-    radialLabel.textContent = pct > 96 ? "↑" : `${Math.round(pct)}%`;
+        if (radialBtn && radialProgress && radialLabel) {
+         radialBtn.classList.toggle("visible", scrollTop > 320 && !footerVisible);
+         const dashOffset = ringCircumference - (pct / 100) * ringCircumference;
+         radialProgress.style.strokeDashoffset = String(dashOffset);
+         radialLabel.textContent = pct > 96 ? "↑" : `${Math.round(pct)}%`;
+       }
 
     if (heroBg && !prefersReducedMotion && scrollTop < window.innerHeight * 1.2) {
       heroBg.style.transform = `translate3d(0, ${scrollTop * 0.22}px, 0)`;
