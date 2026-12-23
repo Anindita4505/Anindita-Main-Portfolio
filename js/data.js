@@ -119,6 +119,35 @@ const PORTFOLIO_DATA = {
       },
       interactive: "number-converter",
     },
+    {
+      id: "llm-playground",
+      chapter: "CASE 03",
+      title: "LLM Playground",
+      subtitle: "Groq API · Interactive Browser Tool",
+      repoName: "llm-playground",
+      repoUrl: "https://github.com/Anindita4505/llm-playground",
+      image: "assets/images/project-playground.jpg",
+      imageAlt: "Screenshot of the LLM Playground interface",
+      type: "AI & ML Exploration",
+      summary:
+        "A browser-based playground for experimenting with large language models through the Groq API, with adjustable settings and streaming responses.",
+      tags: ["HTML", "CSS", "JavaScript", "Groq API", "Server-Sent Events"],
+      details: {
+        purpose:
+          "Make it easy to try different language models and see how generation settings change their responses.",
+        problem:
+          "Calling a model only from code makes it harder to compare settings. A visual workspace shows the effect of each change right away.",
+        howItWorks: [
+          "Setup: Enter your own Groq API key, pick a model, and adjust temperature, maximum completion tokens and stop sequences.",
+          "Responses: Replies stream in real time using Fetch and Server-Sent Events, with reasoning output and web search for supported models.",
+          "Insights: Shows prompt analysis, token usage, response speed and rate limits, and generates matching cURL and Python request examples.",
+        ],
+        learned:
+          "How to work with an LLM API, handle streaming responses asynchronously, and understand what generation parameters do.",
+        note: 'Static client-side web project. You need your own Groq API key. Live demo: https://llm-playground-ashen.vercel.app',
+      },
+      interactive: null,
+    },
   ],
 
   // ── 4. SKILLS SECTION ───────────────────────────────────────────────────
