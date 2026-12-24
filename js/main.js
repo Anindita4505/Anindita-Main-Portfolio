@@ -66,9 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${project.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
               </div>
               <div class="project-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-open-project="${escapeHtml(project.id)}">
+                ${project.liveUrl ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                   <span>Inspect Details</span>
-                </button>
+                </a>` : `<button type="button" class="btn btn-primary btn-sm" data-open-project="${escapeHtml(project.id)}">
+                  <span>Inspect Details</span>
+                </button>`}
                 <a
                   href="${escapeHtml(project.repoUrl)}"
                   target="_blank"
